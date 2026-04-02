@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Edit Job</h1>
+
+    <form method="POST">
+        <label>Company:</label><br>
+        <select name="company_id" required>
+            {% for company in companies %}
+                <option value="{{ company.company_id }}"
+                    {% if company.company_id == job.company_id %}selected{% endif %}>
+                    {{ company.company_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Job Title:</label><br>
+        <input type="text" name="job_title" value="{{ job.job_title }}" required>
+        <br><br>
+
+        <label>Job Type:</label><br>
+        <select name="job_type" required>
+            <option value="Full-time" {% if job.job_type == 'Full-time' %}selected{% endif %}>Full-time</option>
+            <option value="Part-time" {% if job.job_type == 'Part-time' %}selected{% endif %}>Part-time</option>
+            <option value="Contract" {% if job.job_type == 'Contract' %}selected{% endif %}>Contract</option>
+            <option value="Internship" {% if job.job_type == 'Internship' %}selected{% endif %}>Internship</option>
+        </select>
+        <br><br>
+        <label>Requirements (comma-separated):</label><br>
+        <input type="text" name="requirements" value="{{ job.requirements }}" placeholder="Python, SQL, Flask">
+        <br><br>
+
+        <button type="submit">Update Job</button>
+    </form>
+{% endblock %}

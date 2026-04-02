@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Company</title>
+</head>
+<body>
+    <h1>Edit Company</h1>
+
+    <form method="POST">
+        <label>Company Name:</label><br>
+        <input type="text" name="company_name" value="{{ company.company_name }}" required><br><br>
+
+        <label>Industry:</label><br>
+        <input type="text" name="industry" value="{{ company.industry }}"><br><br>
+
+        <label>City:</label><br>
+        <input type="text" name="city" value="{{ company.city }}"><br><br>
+
+        <label>State:</label><br>
+        <input type="text" name="state" value="{{ company.state }}"><br><br>
+
+        <button type="submit">Update Company</button>
+    </form>
+</body>
+</html>

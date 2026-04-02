@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Add Contact</h1>
+
+    <form method="POST" action="/add_contact">
+        <label>Company:</label><br>
+        <select name="company_id" required>
+            {% for company in companies %}
+                <option value="{{ company.company_id }}">
+                    {{ company.company_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>First Name:</label><br>
+        <input type="text" name="first_name" required>
+        <br><br>
+
+        <label>Last Name:</label><br>
+        <input type="text" name="last_name" required>
+        <br><br>
+
+        <label>Job Title:</label><br>
+        <input type="text" name="job_title">
+        <br><br>
+
+        <button type="submit">Add Contact</button>
+    </form>
+{% endblock %}

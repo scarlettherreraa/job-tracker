@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+    <nav>
+        <a href="/">Dashboard</a> |
+        <a href="/companies">Companies</a> |
+        <a href="/jobs">Jobs</a> |
+        <a href="/applications">Applications</a> |
+        <a href="/contacts">Contacts</a> |
+        <a href="/job_match">Job Match</a>
+    </nav>
+    <hr>
+
+    {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

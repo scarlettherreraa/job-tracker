@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Job Match</h1>
+
+    <form method="POST">
+        <label>Enter your skills (comma-separated):</label><br>
+        <input type="text" name="skills" placeholder="Python, SQL, Flask" value="{{ user_skills_input }}" required style="width: 300px;">
+        <br><br>
+        <button type="submit">Find Matches</button>
+    </form>
+
+    {% if matched_jobs %}
+        <h2>Matching Jobs</h2>
+        <ul>
+            {% for job in matched_jobs %}
+                <li>
+                    {{ job.job_title }} at {{ job.company_name }} -
+                    {{ job.match_percent }}% ({{ job.matched_count }}/{{ job.total_job_skills }} skills)
+                    {% if job.missing_skills %}
+                        <br>
+                        Missing: {{ job.missing_skills | join(", ") }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

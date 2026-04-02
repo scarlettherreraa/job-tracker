@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Applications</h1>
+
+    <a href="/add_application" class="btn btn-primary">Add New Application</a>
+
+    {% if applications %}
+        <ul>
+            {% for application in applications %}
+                <li>
+                    {{ application.job_title }} at {{ application.company_name }} - {{ application.status }} - {{ application.application_date }}
+                    <div class="item-actions">
+                        <a href="/edit_application/{{ application.application_id }}" class="btn btn-edit">Edit</a>
+                        <a href="/delete_application/{{ application.application_id }}" class="btn btn-delete">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applications found.</p>
+    {% endif %}
+{% endblock %}

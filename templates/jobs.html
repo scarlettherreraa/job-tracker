@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Jobs</h1>
+
+    <a href="/add_job" class="btn btn-primary">Add New Job</a>
+
+    {% if jobs %}
+        <ul>
+            {% for job in jobs %}
+               <li>
+                    {{ job.job_title }} at {{ job.company_name }} ({{ job.job_type }})
+                    {% if job.requirements %}
+                        {% if job.requirements %}
+                            - Requirements:
+                            {% for skill in job.requirements %}
+                                {{ skill }}{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endif %}
+                    <div class="item-actions">
+                        <a href="/edit_job/{{ job.job_id }}" class="btn btn-edit">Edit</a>
+                        <a href="/delete_job/{{ job.job_id }}" class="btn btn-delete">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No jobs found.</p>
+    {% endif %}
+{% endblock %}

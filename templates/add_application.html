@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Add Application</h1>
+
+    <form method="POST" action="/add_application">
+        <label>Job:</label><br>
+        <select name="job_id" required>
+            {% for job in jobs %}
+                <option value="{{ job.job_id }}">
+                    {{ job.job_title }} at {{ job.company_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Application Date:</label><br>
+        <input type="date" name="application_date" required>
+        <br><br>
+
+        <label>Status:</label><br>
+        <select name="status" required>
+            <option value="Applied">Applied</option>
+            <option value="Screening">Screening</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Withdrawn">Withdrawn</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Add Application</button>
+    </form>
+{% endblock %}
